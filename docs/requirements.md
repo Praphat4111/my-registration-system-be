@@ -16,11 +16,9 @@
 - Nest.js
 - Go
 
-Implementation ปัจจุบันของ repo นี้แยกเป็น:
+Implementation ปัจจุบันของ repo นี้รวมเป็น:
 
-- Frontend user app: `my-registration-system`
-- Admin frontend app: `my-registration-system-admin`
-- Backend API: `my-registration-system-be`
+- Next.js app, user pages, admin pages และ API routes: `event-registration-system`
 
 ## User Requirements
 
@@ -92,6 +90,13 @@ URL check flow ที่ต้องผ่าน:
 - Deployed URL
 - Code ให้ senior ดูที่เครื่องหรือ repo
 - Tests
+
+## Current Deployment
+
+- Production URL: `https://event-registration-system-lime.vercel.app`
+- Admin URL: `https://event-registration-system-lime.vercel.app/admin/login`
+- Admin username: `admin`
+- Admin password: configured in Vercel environment variables
 
 ## คำศัพท์สำคัญ
 

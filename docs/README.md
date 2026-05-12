@@ -6,12 +6,11 @@ Build and deploy a simple event registration system that supports user submissio
 
 ## Selected Stack
 
-- Frontend: Next.js in `my-registration-system`
-- Backend API: NestJS in `my-registration-system-be`
+- App and API: Next.js in `event-registration-system`
 - Storage: local JSON file for registrations and local upload folder for documents
-- File storage: store uploaded documents under backend `uploads/` and keep metadata in `data/registrations.json`
-- PDF: generate name tag PDFs from backend API
-- Tests: backend service/API tests and focused frontend form-flow tests
+- File storage: store uploaded documents under `uploads/` and keep metadata in `data/registrations.json`
+- PDF: generate name tag PDFs from Next.js API routes
+- Tests: focused API and form-flow tests
 
 ## Main Flows
 

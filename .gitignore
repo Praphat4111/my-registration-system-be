@@ -25,6 +25,7 @@ uploads/
 # env and secrets
 .env
 .env.*
+!.env.example
 *.pem
 
 # deploy/tooling

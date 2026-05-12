@@ -6,23 +6,17 @@ Provide one public URL that the senior can open to test the full flow.
 
 ## Recommended Deployment
 
-- Frontend: Vercel
-- Backend: Render, Railway, Fly, or another Node-friendly host
-- Storage: backend local filesystem; use persistent disk/volume when available
+- App and API: Vercel project from `event-registration-system`
+- Storage: local filesystem through Next.js API routes
+- Production URL: `https://event-registration-system-lime.vercel.app`
 
 ## Environment Variables
 
-Frontend:
-
-- `NEXT_PUBLIC_API_URL`
-
-Backend:
+Vercel production:
 
 - `ADMIN_USERNAME`
 - `ADMIN_PASSWORD`
 - `JWT_SECRET`
-- `CORS_ORIGIN`
-- `PORT`
 - `DATA_DIR`
 - `UPLOAD_DIR`
 
@@ -40,4 +34,6 @@ Backend:
 
 ## Deployment Notes
 
-For the exam version, keep the deployment simple. The backend writes registrations to a JSON file and writes documents to an upload folder. If the deploy host does not provide persistent disk, data may reset after restart or redeploy. The frontend should point to the deployed backend via `NEXT_PUBLIC_API_URL`.
+For the exam version, keep the deployment simple. The app writes registrations to a JSON file and writes documents to an upload folder. On Vercel, `DATA_DIR` and `UPLOAD_DIR` should point to `/tmp/...` because the deployed filesystem is otherwise read-only.
+
+Important limitation: Vercel `/tmp` storage is ephemeral. This is acceptable for a quick URL check but not for a real event. A production event should move registration data to a database and documents to object storage.
