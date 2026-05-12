@@ -11,6 +11,7 @@ import {
   initialRegistrationFields,
   ticketTypes,
   validateRegistrationFields,
+  validationSummary,
   type FieldErrors,
 } from "./formFields";
 import { RegistrationSuccess } from "./RegistrationSuccess";
@@ -20,6 +21,7 @@ export function RegistrationForm() {
   const [password, setPassword] = useState("");
   const [documents, setDocuments] = useState<File[]>([]);
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [validationMessage, setValidationMessage] = useState("");
   const [submitError, setSubmitError] = useState("");
   const [referenceCode, setReferenceCode] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -40,6 +42,7 @@ export function RegistrationForm() {
           setReferenceCode("");
           setSubmitError("");
           setErrors({});
+          setValidationMessage("");
         }}
       />
     );
@@ -49,6 +52,7 @@ export function RegistrationForm() {
     event.preventDefault();
     const validationErrors = validateRegistrationFields(fields, password);
     setErrors(validationErrors);
+    setValidationMessage(validationSummary(validationErrors));
     setSubmitError("");
 
     if (Object.keys(validationErrors).length > 0) {
@@ -69,6 +73,7 @@ export function RegistrationForm() {
   return (
     <form
       className="mx-auto w-full max-w-5xl rounded-lg border border-slate-200 bg-white p-5 shadow-sm sm:p-8"
+      noValidate
       onSubmit={handleSubmit}
     >
       <div className="flex flex-col gap-3 border-b border-slate-200 pb-6 md:flex-row md:items-end md:justify-between">
@@ -87,6 +92,20 @@ export function RegistrationForm() {
           Already registered?
         </Link>
       </div>
+
+      {validationMessage && (
+        <div
+          className="mt-5 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+          role="alert"
+        >
+          <p className="font-semibold">{validationMessage}</p>
+          <ul className="mt-1 list-disc space-y-1 pl-5">
+            {Object.entries(errors).map(([field, error]) =>
+              error ? <li key={field}>{error}</li> : null,
+            )}
+          </ul>
+        </div>
+      )}
 
       <div className="mt-6 grid gap-5 md:grid-cols-2">
         <TextField
@@ -219,6 +238,7 @@ export function RegistrationForm() {
   function setField(name: keyof RegistrationFields, value: string) {
     setFields((current) => ({ ...current, [name]: value }));
     setErrors((current) => ({ ...current, [name]: undefined }));
+    setValidationMessage("");
   }
 }
 
@@ -241,21 +261,35 @@ function TextField<Name extends keyof RegistrationFields | "password">({
   value,
   onChange,
 }: TextFieldProps<Name>) {
+  const inputId = `registration-${name}`;
+  const errorId = `${inputId}-error`;
+
   return (
-    <label className="block">
-      <span className="text-sm font-medium text-slate-800">
+    <div className="block">
+      <label className="text-sm font-medium text-slate-800" htmlFor={inputId}>
         {label}
         {required && <span className="text-red-600"> *</span>}
-      </span>
+      </label>
       <input
-        className="mt-1 h-11 w-full rounded-md border border-slate-300 px-3 text-sm text-slate-950 outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+        aria-describedby={error ? errorId : undefined}
+        aria-invalid={Boolean(error)}
+        className={`mt-1 h-11 w-full rounded-md border px-3 text-sm text-slate-950 outline-none transition focus:ring-2 ${
+          error
+            ? "border-red-400 focus:border-red-500 focus:ring-red-100"
+            : "border-slate-300 focus:border-teal-600 focus:ring-teal-100"
+        }`}
+        id={inputId}
         name={name}
         required={required}
         type={type}
         value={value}
         onChange={(event) => onChange(name, event.target.value)}
       />
-      {error && <span className="mt-1 block text-sm text-red-700">{error}</span>}
-    </label>
+      {error && (
+        <span className="mt-1 block text-sm text-red-700" id={errorId}>
+          {error}
+        </span>
+      )}
+    </div>
   );
 }

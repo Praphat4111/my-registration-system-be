@@ -39,6 +39,8 @@ export function validateRegistrationFields(
 
   if (!fields.phone.trim()) {
     errors.phone = "Phone is required.";
+  } else if (!/^[0-9+\-\s()]{8,20}$/.test(fields.phone)) {
+    errors.phone = "Enter a valid phone number.";
   }
 
   if (!fields.organization.trim()) {
@@ -55,13 +57,29 @@ export function validateRegistrationFields(
 
   if (!fields.emergencyContactPhone.trim()) {
     errors.emergencyContactPhone = "Emergency contact phone is required.";
+  } else if (!/^[0-9+\-\s()]{8,20}$/.test(fields.emergencyContactPhone)) {
+    errors.emergencyContactPhone = "Enter a valid emergency contact phone.";
   }
 
   if (password !== undefined && !password.trim()) {
     errors.password = "Password is required.";
+  } else if (password !== undefined && password.length < 8) {
+    errors.password = "Password must be at least 8 characters.";
   }
 
   return errors;
+}
+
+export function validationSummary(errors: FieldErrors) {
+  const count = Object.values(errors).filter(Boolean).length;
+
+  if (count === 0) {
+    return "";
+  }
+
+  return count === 1
+    ? "Please fix the highlighted field before submitting."
+    : `Please fix the ${count} highlighted fields before submitting.`;
 }
 
 export function formatFileSize(size: number) {
